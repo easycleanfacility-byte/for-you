@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For you</title><meta name="description" content="Something I made for you."><meta property="og:title" content="For you"><meta property="og:description" content="Something I made for you.">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0B1026">
+<style>html,body{height:100%;margin:0;background:#0B1026;color:#FFF8F0}body{display:grid;place-content:center;justify-items:center;gap:22px;font:400 22px/1.4 Georgia,serif;text-align:center;padding:0 24px;box-sizing:border-box}i{display:block;width:180px;height:2px;background:#ffffff1f;border-radius:2px;overflow:hidden}b{display:block;height:100%;width:0;background:#D4AF6A;transition:width .3s}</style></head>
+<body><p id="t" role="status">Just a moment...</p><i><b id="b"></b></i>
+<script>(async()=>{const say=m=>{document.getElementById('t').textContent=m;document.querySelector('i').style.visibility='hidden'};
+addEventListener('hashchange',()=>location.reload());
+const k=(location.hash.match(/[0-9a-f]{32}/)||[])[0];if(!k)return say('Please open the full link.');
+let u;try{const r=await fetch('page.bin');if(!r.ok)throw 0;const n=14108909;u=new Uint8Array(n);let at=0;const rd=r.body.getReader();
+for(;;){const {done,value}=await rd.read();if(done)break;u.set(value,at);at+=value.length;document.getElementById('b').style.width=at/n*100+'%'}if(at!==n)throw 0}
+catch(e){return say('The internet stopped. Please refresh the page.')}
+let h;try{const key=await crypto.subtle.importKey('raw',new Uint8Array(k.match(/../g).map(x=>parseInt(x,16))),'AES-GCM',false,['decrypt']);
+h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},key,u.subarray(12)))}catch(e){return say('Please open the full link.')}
+u=null;document.open();document.write(h);document.close()})()</script></body></html>
